@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Semester 1 - Attendance</title>
+    <link rel="stylesheet" href="sem1-attendance.css">
+    <script src="auth.js"></script>
+</head>
+<body>
+    <header>
+        <div>
+               
+            <h1>S.L.K COLLEGE SITAMARHI</h1>
+              <h3>B.R.A.B.U MUZAFFARPUR</h3>
+        </div>
+         <nav>
+            <a href="index.html">Home</a>
+            <a href="#" onclick="logout()">Logout</a>
+         </nav>
+     
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">SEMESTER 1 - Student Attendance</h2>
+
+        <!-- Add Student Form -->
+        <div class="form-box">
+            <h3>➕ Add New Student</h3>
+            <form id="studentForm">
+                <div class="form-row">
+                    <input type="text" id="studentName" placeholder="Student Name" required>
+                    <input type="number" id="rollNo" placeholder="Roll Number" required>
+                    <input type="text" id="regNo" placeholder="Reg. Number" required>
+                    <button type="submit">Add Student</button>
+                </div>
+            </form>
+        </div>
+        <!-- Form Box ke Baad Ye Naya Section Daal -->
+<div class="action-bar">
+    <div class="left-actions">
+        <select id="subjectSelect">
+            <option value="">Select Subject</option>
+            <option value="Math">Mathematics</option>
+            <option value="Physics">Physics</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="English">English</option>
+            <option value="Computer">Computer Science</option>
+        </select>
+        <input type="date" id="attendanceDate" value="">
+    </div>
+    <div class="right-actions">
+        <button onclick="saveAttendance()" class="save-btn">💾 Save Attendance</button>
+        <button onclick="exportToExcel()" class="excel-btn">📊 Export to Excel</button>
+    </div>
+</div>
+
+<!-- Table Box Yahi Rahega -->
+
+        <!-- Students Table -->
+        <div class="table-box">
+            <div class="table-header">
+                <h3>📋 Student List</h3>
+                <button onclick="clearAllStudents()" class="clear-btn">Clear All</button>
+            </div>
+
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Student Name</th>
+                        <th>Roll No</th>
+                        <th>Reg. No</th>
+                        <th>Attendance</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- JS से Add होगा -->
+                </tbody>
+            </table>
+            <p id="noDataMsg" class="no-data">No students added yet. Add from above form.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 1970 SRI LAKSHMI KISHORI COLLEGE, SITAMARHI</p>
+        </div>
+    </footer>
+
+    <script src="sem1-attendance.js"></script>
+</body>
+</html>
